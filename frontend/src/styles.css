@@ -1,0 +1,152 @@
+:root {
+  --bg-1: #f5f1e8;
+  --bg-2: #dce8d9;
+  --ink: #1e2330;
+  --accent: #c24f2f;
+  --accent-2: #2f6f5f;
+  --card: rgba(255, 255, 255, 0.82);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 15%, var(--bg-2) 0, transparent 45%),
+    radial-gradient(circle at 80% 85%, #f5d9c5 0, transparent 40%),
+    linear-gradient(135deg, var(--bg-1), #eff4ea);
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(760px, 100%);
+  backdrop-filter: blur(8px);
+  background: var(--card);
+  border: 1px solid rgba(30, 35, 48, 0.08);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 18px 42px rgba(30, 35, 48, 0.12);
+  animation: rise 0.5s ease;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.sub {
+  margin-top: 8px;
+  color: #3f4a63;
+}
+
+.grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+select,
+input[type='range'],
+button {
+  border-radius: 12px;
+  border: 1px solid rgba(30, 35, 48, 0.2);
+  padding: 10px;
+  font-family: inherit;
+}
+
+button {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--accent), #d46f41);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(194, 79, 47, 0.35);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.result {
+  margin-top: 20px;
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid transparent;
+  animation: fadeIn 0.35s ease;
+}
+
+.result.high {
+  background: #ffe9e2;
+  border-color: #f5b9a9;
+}
+
+.result.moderate {
+  background: #fff5df;
+  border-color: #f0d59d;
+}
+
+.result.low {
+  background: #e7f7ef;
+  border-color: #a6ddbe;
+}
+
+.recommendation {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+}
+
+.error {
+  margin-top: 12px;
+  color: #b00020;
+  font-weight: 600;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
